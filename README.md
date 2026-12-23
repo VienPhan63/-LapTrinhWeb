@@ -1,4 +1,4 @@
-'''text
+```text
 Modules/<TênModule>/
 ├── REQUIREMENTS.md
 ├── CUSTOMIZATION.md
