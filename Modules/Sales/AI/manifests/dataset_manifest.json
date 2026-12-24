@@ -1,0 +1,126 @@
+{
+  "task_id": "SAL-AI-01",
+  "task_name": "Revenue Forecasting by Pipeline and Period",
+  "version": "1.0",
+  "status": "draft",
+
+  "description": "Dataset specification for forecasting future revenue using confirmed sales orders, historical revenue, and pipeline snapshots.",
+
+  "forecast_configuration": {
+    "frequency": "weekly",
+    "horizons_weeks": [4, 8, 12],
+    "hierarchy": [
+      "team",
+      "product"
+    ]
+  },
+
+  "data_sources": {
+    "confirmed_sales_orders": {
+      "description": "Sales orders that have been confirmed.",
+      "required": true,
+      "fields": [
+        "order_id",
+        "team_id",
+        "product_id",
+        "confirmation_date",
+        "currency",
+        "order_value",
+        "order_status"
+      ]
+    },
+
+    "historical_revenue": {
+      "description": "Historical revenue recorded according to the approved revenue recognition policy.",
+      "required": true,
+      "fields": [
+        "revenue_id",
+        "team_id",
+        "product_id",
+        "recognition_date",
+        "currency",
+        "recognized_amount",
+        "policy_version"
+      ]
+    },
+
+    "pipeline_snapshot": {
+      "description": "Pipeline opportunities captured at a specific point in time.",
+      "required": true,
+      "fields": [
+        "snapshot_id",
+        "snapshot_date",
+        "opportunity_id",
+        "team_id",
+        "product_id",
+        "stage",
+        "expected_close_date",
+        "currency",
+        "quote_value",
+        "opportunity_status"
+      ]
+    }
+  },
+
+  "minimum_data_requirements": {
+    "minimum_series": 20,
+    "minimum_weekly_points_per_series": 104,
+    "alternative_data_requirement": "Equivalent dataset size as approved by the project requirements."
+  },
+
+  "validation_strategy": {
+    "method": "rolling_origin_validation",
+    "minimum_rolling_folds": 3,
+    "minimum_final_test_points": 12,
+    "random_split_allowed": false,
+    "data_leakage_allowed": false,
+    "normalization_fit_scope": "training_data_only"
+  },
+
+  "baseline_models": [
+    "seasonal_naive",
+    "weighted_pipeline_fixed_ratio"
+  ],
+
+  "data_quality_rules": {
+    "preserve_source_data": true,
+    "track_missing_values": true,
+    "track_duplicate_records": true,
+    "validate_currency": true,
+    "track_cancellation": true,
+    "track_partial_shipments": true,
+    "preserve_snapshot_timestamp": true
+  },
+
+  "business_constraints": {
+    "quote_value_is_recognized_revenue": false,
+    "forecast_can_confirm_orders": false,
+    "forecast_can_create_accounting_revenue": false,
+    "revenue_recognition_policy_required": true,
+    "policy_version_required": true
+  },
+
+  "policy_dependencies": {
+    "discount_approval": "pending_confirmation",
+    "quote_version_acceptance": "pending_confirmation",
+    "cancellation_vs_return": "pending_confirmation",
+    "revenue_recognition": "pending_confirmation",
+    "currency_conversion": "pending_confirmation"
+  },
+
+  "artifacts": {
+    "dataset_manifest": true,
+    "split_hashes": true,
+    "training_code": true,
+    "model_checkpoint_sha256": true,
+    "evaluation_report": true,
+    "baseline_and_ablation_results": true
+  },
+
+  "notes": [
+    "This manifest defines the expected dataset structure, not an actual dataset.",
+    "Actual source fields must be mapped and verified against ERP.Core data.",
+    "Unconfirmed business policies must not be invented.",
+    "Synthetic data may be used for pipeline testing but cannot prove model quality."
+  ]
+}

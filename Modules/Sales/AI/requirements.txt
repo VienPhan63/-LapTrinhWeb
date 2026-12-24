@@ -1,0 +1,12 @@
+# Data processing
+pandas
+numpy
+
+# Machine learning
+scikit-learn
+
+# Model development
+torch
+
+# Visualization and evaluation
+matplotlib
