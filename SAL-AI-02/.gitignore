@@ -1,0 +1,29 @@
+# Private/source data
+data/raw/**
+!data/raw/.gitkeep
+
+# Derived datasets can contain sensitive fields; keep out of Git by default
+data/interim/**
+data/processed/**
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Split IDs may be tracked only after privacy review; default to local
+data/splits/**
+!data/splits/.gitkeep
+
+# Model weights and runtime outputs
+artifacts/checkpoints/**
+artifacts/reports/**
+artifacts/registry/**
+!artifacts/checkpoints/.gitkeep
+!artifacts/reports/.gitkeep
+!artifacts/registry/.gitkeep
+
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
